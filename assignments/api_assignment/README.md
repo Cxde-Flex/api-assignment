@@ -2,6 +2,13 @@
 **Northeastern Illinois University — Introduction to Artificial Intelligence**  
 Instructor: O. Adham-Sindy, MS, PMP
 
+Name: Erick Fleck
+
+API Used: Cat Facts API
+
+Description of assignment:
+I used the cat facts API to retrieve random facts about cats. The program makes three API calls and prints the results to the term.
+
 ---
 
 ## Overview
@@ -12,7 +19,7 @@ This is the starter code for Assignment 01. Your job is to:
 2. Clone the course repo and navigate to this folder
 3. Update `starter.py` to point at your chosen API's endpoints
 4. Make at least **3 distinct API calls** and print the results to the terminal
-5. Submit your GitHub repo link via D2L / Canvas
+5. Submit your GitHub repo link via D2L / Canvasvenv\Scripts\activate
 
 ---
 
@@ -138,3 +145,37 @@ NEIU335AI/
 | HTTP Status Codes | developer.mozilla.org/en-US/docs/Web/HTTP/Status |
 | python-dotenv | pypi.org/project/python-dotenv |
 | Postman (API testing GUI) | postman.com |
+
+---
+
+## Sample Output
+
+CALL 1 — Random Cat Fact
+
+{
+  "fact": "Despite imagery of cats happily drinking milk from saucers, studies indicate that cats are actually lactose intolerant and should avoid it entirely.",
+  "length": 148
+}
+
+CALL 2 — Another Cat Fact
+
+{
+  "fact": "The first cat in space was a French cat named Felicette (a.k.a. ‘Astrocat’) In 1963, France blasted the cat into outer space. Electrodes implanted in her brains sent neurological signals back to Earth. She survived the trip.",
+  "length": 224
+}
+
+CALL 3 — Multiple Cat Facts | limit: 3
+
+{
+  "current_page": 1,
+  "data": [
+    {
+      "fact": "Unlike dogs, cats do not have a sweet tooth. Scientists believe this is due to a mutation in a key taste receptor.",
+      "length": 114
+    },
+    {
+      "fact": "When a cat chases its prey, it keeps its head level. Dogs and humans bob their heads up and down.",
+      "length": 97
+    }
+  ]
+}

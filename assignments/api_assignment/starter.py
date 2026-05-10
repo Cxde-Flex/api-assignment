@@ -1,27 +1,13 @@
 # CS 335 — Introduction to Artificial Intelligence
 # API Assignment Starter Code — Northeastern Illinois University
-#
-# TODO: Replace BASE_URL, endpoints, params, and payload fields
-#       with values from your chosen API's documentation.
-# ─────────────────────────────────────────────────────────────
 
-import os
 import json
 import requests
-from dotenv import load_dotenv
 
-load_dotenv()
+# Chosen API: Cat Facts API
+BASE_URL = "https://catfact.ninja"
 
-API_KEY = os.getenv("MY_API_KEY")
-if not API_KEY:
-    raise ValueError("API key not found. Did you copy .env.example to .env?")
-
-# TODO: Replace with your API's base URL
-BASE_URL = "https://api.example.com/v1"
-
-# update or extend per call if your API requires it
 HEADERS = {
-    "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json",
 }
 
@@ -31,13 +17,39 @@ def divider(label):
 
 
 # ── Call 1: GET request ───────────────────────────────────
-# Use for retrieving data without a request body.
-# TODO: Update url and params.
 def call_one_get():
-    divider("CALL 1 — GET Request")
+    divider("CALL 1 — Random Cat Fact")
 
-    url = f"{BASE_URL}/resource"
-    params = {"query": "python", "limit": 5}  # TODO: update these
+    url = f"{BASE_URL}/fact"
+
+    response = requests.get(url, headers=HEADERS)
+
+    if response.status_code == 200:
+        print(json.dumps(response.json(), indent=2))
+    else:
+        print(f"[ERROR] {response.status_code}: {response.text}")
+
+
+# ── Call 2: GET request ───────────────────────────────────
+def call_two_post():
+    divider("CALL 2 — Another Cat Fact")
+
+    url = f"{BASE_URL}/fact"
+
+    response = requests.get(url, headers=HEADERS)
+
+    if response.status_code == 200:
+        print(json.dumps(response.json(), indent=2))
+    else:
+        print(f"[ERROR] {response.status_code}: {response.text}")
+
+
+# ── Call 3: Parameterized GET ─────────────────────────────
+def call_three_parameterized(limit_num: int):
+    divider(f"CALL 3 — Multiple Cat Facts | limit: {limit_num}")
+
+    url = f"{BASE_URL}/facts"
+    params = {"limit": limit_num}
 
     response = requests.get(url, headers=HEADERS, params=params)
 
@@ -47,55 +59,7 @@ def call_one_get():
         print(f"[ERROR] {response.status_code}: {response.text}")
 
 
-# ── Call 2: POST request ──────────────────────────────────
-# Use for sending data to the API (e.g., a prompt or input text).
-# TODO: Update url and payload fields.
-def call_two_post():
-    divider("CALL 2 — POST Request")
-
-    url = f"{BASE_URL}/predict"
-    payload = {
-        "input": "What is machine learning?",  # TODO: update
-        "model": "default",                    # TODO: update
-    }
-
-    response = requests.post(url, headers=HEADERS, json=payload)
-
-    if response.status_code == 200:
-        data = response.json()
-        print(data.get("result", json.dumps(data, indent=2)))  # TODO: update key
-    elif response.status_code == 401:
-        print("[ERROR] 401 Unauthorized — check your API key in .env")
-    elif response.status_code == 429:
-        print("[ERROR] 429 Rate Limited — wait and retry")
-    else:
-        print(f"[ERROR] {response.status_code}: {response.text}")
-
-
-# ── Call 3: Parameterized POST ────────────────────────────
-# Same as Call 2 but accepts dynamic input to show varied output.
-# TODO: Update url and payload fields.
-def call_three_parameterized(user_input: str):
-    divider(f"CALL 3 — Parameterized  |  input: '{user_input}'")
-
-    url = f"{BASE_URL}/predict"
-    payload = {
-        "input": user_input,  # dynamic — passed in from __main__
-        "model": "default",   # TODO: update
-    }
-
-    response = requests.post(url, headers=HEADERS, json=payload)
-
-    if response.status_code == 200:
-        data = response.json()
-        print(data.get("result", json.dumps(data, indent=2)))  # TODO: update key
-    elif response.status_code == 429:
-        print("[ERROR] 429 Rate Limited — slow down and retry")
-    else:
-        print(f"[ERROR] {response.status_code}: {response.text}")
-
-
 if __name__ == "__main__":
     call_one_get()
     call_two_post()
-    call_three_parameterized("Explain supervised learning in one sentence.")
+    call_three_parameterized(3)
